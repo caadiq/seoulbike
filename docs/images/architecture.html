@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+/*
+ * 따릉이 앱 시스템 구조도 — 앱 디자인 토큰을 그대로 쓴다.
+ * 값이 바뀌면 app/lib/theme/app_colors.dart 와 다시 맞출 것.
+ */
+:root{
+  --green:#00c46a; --green-dark:#2ee58a;
+  --empty:#ff4d4d; --low:#ffb020; --nodata:#9aa6a0; --heart:#ff5d8f;
+  --ground:#f7f9f5; --surface:#ffffff; --ink:#141d17; --ink2:#5a6960; --line:#e3eae4;
+  --sh:0 1px 2px rgba(20,29,23,.05);
+  --sh2:0 10px 26px -14px rgba(20,29,23,.30);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Pretendard,system-ui,sans-serif;background:var(--surface);color:var(--ink);
+  width:1560px;padding:44px 46px}
+
+.wrap{display:flex;gap:26px;align-items:flex-start}
+.main{flex:1;min-width:0}
+.side{width:336px;flex:none}
+
+/* 레인 */
+.lane{display:grid;grid-template-columns:146px 1fr;gap:22px;align-items:center}
+.lane-label .t{font-size:19px;font-weight:800;letter-spacing:-.4px;display:flex;align-items:center;gap:8px}
+.lane-label .t::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--green)}
+.lane-label .s{font-size:11.5px;color:var(--nodata);margin-top:6px;padding-left:16px;
+  text-transform:uppercase;letter-spacing:.14em}
+.hr{height:1px;background:var(--line);margin:20px 0}
+
+.grid{display:grid;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh2);
+  padding:17px 19px;display:flex;align-items:center;gap:13px;min-height:92px}
+.ic{width:46px;height:46px;border-radius:16px;flex:none;display:flex;align-items:center;
+  justify-content:center;background:var(--ground);border:1px solid var(--line)}
+.n{font-size:17px;font-weight:800;letter-spacing:-.3px}
+.d{font-size:12.5px;color:var(--ink2);margin-top:5px;line-height:1.6;word-break:keep-all}
+.d b{color:var(--ink);font-weight:700}
+
+/* 통계 타일 — 앱 대여소 상세시트의 숫자 타일과 같은 형태 */
+.tiles{display:flex;gap:10px;margin-top:11px}
+.tile{background:var(--ground);border-radius:14px;padding:9px 14px;text-align:center;min-width:96px}
+.tile .v{font-size:19px;font-weight:800;color:var(--green);letter-spacing:-.5px;
+  font-variant-numeric:tabular-nums}
+.tile .k{font-size:11px;color:var(--ink2);margin-top:2px}
+
+/* 화살표 */
+.arrows{display:grid;gap:16px;height:44px}
+.a{position:relative}
+.a::before{content:'';position:absolute;left:50%;top:-31px;width:2px;height:75px;background:var(--line);transform:translateX(-50%)}
+.a::after{content:'';position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+  border:6px solid transparent;border-top-color:var(--line);border-bottom:0}
+.a .lbl{position:absolute;left:calc(50% + 11px);top:9px;font-size:12px;font-weight:800;color:var(--green)}
+
+/* 프록시 */
+.proxy{background:var(--ink);border-radius:22px;padding:18px 22px;box-shadow:var(--sh2);
+  display:flex;align-items:center;gap:13px}
+.proxy .pn{color:#fff;font-size:19px;font-weight:800;letter-spacing:-.3px}
+.proxy .pd{color:#a7b4ab;font-size:12.5px;margin-top:5px}
+.proxy .ic{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}
+
+/* 외부 서비스 */
+.ext{border:1px solid var(--line);border-radius:24px;padding:20px;background:var(--surface);box-shadow:var(--sh2)}
+.ext-h{font-size:18px;font-weight:800;letter-spacing:-.3px}
+.ext-s{font-size:11.5px;color:var(--nodata);margin:6px 0 15px;text-transform:uppercase;letter-spacing:.14em}
+.xi{background:var(--ground);border:1px solid var(--line);border-radius:16px;padding:13px 14px;
+  display:flex;gap:11px;align-items:flex-start}
+.xi + .xi{margin-top:10px}
+.xi .xn{font-size:14.5px;font-weight:800;letter-spacing:-.2px}
+.xi .xd{font-size:11.5px;color:var(--ink2);margin-top:5px;line-height:1.6;word-break:keep-all}
+.xic{width:34px;height:34px;border-radius:12px;flex:none;display:flex;align-items:center;
+  justify-content:center;background:#fff;border:1px solid var(--line)}
+.note{font-size:11.5px;color:var(--nodata);margin-top:14px;line-height:1.7;word-break:keep-all;
+  padding-top:13px;border-top:1px dashed var(--line)}
+
+/* 수집 흐름 */
+.flow{margin-top:28px;border:1px solid var(--line);border-radius:24px;background:var(--surface);
+  box-shadow:var(--sh2);overflow:hidden}
+.flow-h{display:flex;align-items:center;gap:14px;padding:15px 22px;
+  background:linear-gradient(90deg,var(--green),var(--green-dark))}
+.flow-h .ft{font-size:16.5px;font-weight:800;color:#fff;letter-spacing:-.3px}
+.flow-h .fs{font-size:12.5px;color:#eafff4;word-break:keep-all}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);padding:20px 22px}
+.st{position:relative;padding-right:24px}
+.st + .st{padding-left:24px;border-left:1px solid var(--line)}
+.st .cyc{display:inline-block;font-size:11px;font-weight:800;color:var(--green);
+  background:rgba(0,196,106,.10);border-radius:99px;padding:4px 10px;letter-spacing:.02em}
+.st .sh{font-size:15px;font-weight:800;margin-top:9px;letter-spacing:-.3px}
+.st .sd{font-size:11.5px;color:var(--ink2);margin-top:6px;line-height:1.65;word-break:keep-all}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="main">
+
+    <!-- 클라이언트 -->
+    <div class="lane">
+      <div class="lane-label"><div class="t">클라이언트</div><div class="s">Android</div></div>
+      <div class="grid" style="grid-template-columns:1fr">
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#141d17" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></div>
+          <div><div class="n">Flutter 앱 (Android)</div>
+            <div class="d">지도·목록으로 대여소 현황 확인 · 즐겨찾기 · 검색<br>
+              네이버 지도 SDK는 <b>앱에서 직접</b> 호출 · Otto로 인앱 자가 업데이트</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hr"></div>
+
+    <!-- 리버스 프록시 -->
+    <div class="lane">
+      <div class="lane-label"><div class="t">리버스 프록시</div><div class="s">Entry point</div></div>
+      <div>
+        <div class="arrows" style="grid-template-columns:1fr"><div class="a"><span class="lbl">/api</span></div></div>
+        <div class="proxy">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px"><path d="M12 2.5 L20 5.5 V11 C20 16 16.2 19.8 12 21.5 C7.8 19.8 4 16 4 11 V5.5 Z"/></svg></div>
+          <div><div class="pn">Caddy</div>
+            <div class="pd">리버스 프록시 · 자동 HTTPS 인증서 발급</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hr"></div>
+
+    <!-- 애플리케이션 -->
+    <div class="lane">
+      <div class="lane-label"><div class="t">애플리케이션</div><div class="s">Backend</div></div>
+      <div>
+        <div class="arrows" style="grid-template-columns:1fr"><div class="a"></div></div>
+        <div class="grid" style="grid-template-columns:1fr">
+          <div class="card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#141d17" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px"><rect x="3" y="4" width="18" height="6.5" rx="1.3"/><rect x="3" y="13.5" width="18" height="6.5" rx="1.3"/><circle cx="7" cy="7.2" r=".8"/><circle cx="7" cy="16.7" r=".8"/></svg></div>
+            <div><div class="n">Backend (Node.js + Express)</div>
+              <div class="d">REST API · <b>X-App-Key</b>로 앱 요청만 허용 (`/api/health` 제외)<br>
+                수집 스케줄러 내장 (node-cron) — 마스터 · 실시간 · 이력 · 이용통계</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hr"></div>
+
+    <!-- 데이터 -->
+    <div class="lane">
+      <div class="lane-label"><div class="t">데이터</div><div class="s">In-memory</div></div>
+      <div>
+        <div class="arrows" style="grid-template-columns:1fr"><div class="a"></div></div>
+        <div class="grid" style="grid-template-columns:1fr">
+          <div class="card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#141d17" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px"><path d="M12 3 L21 7.5 L12 12 L3 7.5 Z"/><path d="M3 12 L12 16.5 L21 12"/><path d="M3 16.5 L12 21 L21 16.5"/></svg></div>
+            <div style="flex:1">
+              <div class="n">메모리 스토어 — DB 없음</div>
+              <div class="d">대여소 전체를 <b>Map으로 상주</b> · 갱신은 새 Map으로 통째 교체(이중 버퍼)해 조회 중 요청과 충돌 없음</div>
+              <div class="tiles">
+                <div class="tile"><div class="v">~3,200</div><div class="k">대여소</div></div>
+                <div class="tile"><div class="v">1.5<span style="font-size:13px">MB</span></div><div class="k">상주 메모리</div></div>
+                <div class="tile"><div class="v">48<span style="font-size:13px">h</span></div><div class="k">스냅샷 보관</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 외부 서비스 -->
+  <aside class="side">
+    <div class="ext">
+      <div class="ext-h">외부 서비스</div>
+      <div class="ext-s">Data sources</div>
+
+      <div class="xi">
+        <div class="xic"><svg viewBox="0 0 24 24" fill="none" stroke="#00c46a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px"><circle cx="6" cy="17" r="3.3"/><circle cx="18" cy="17" r="3.3"/><path d="M6 17 L10 8 h5 l3 9"/><path d="M9 8 h4"/></svg></div>
+        <div><div class="xn">서울 열린데이터광장</div>
+          <div class="xd">대여소 마스터 · 실시간 거치 대수 · 전일 이용통계 (공식 인증키)</div></div>
+      </div>
+
+      <div class="xi">
+        <div class="xic"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb020" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px"><path d="M12 21.5 C12 21.5 5 14.6 5 9.6 A7 7 0 1 1 19 9.6 C19 14.6 12 21.5 12 21.5 Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+        <div><div class="xn">따릉이 웹 (bikeseoul)</div>
+          <div class="xd">실시간 현황 보조 경로 — <b>일반/새싹 구분</b>이 필요할 때 우선 사용, 실패 시 공식 API로 폴백</div></div>
+      </div>
+
+      <div class="xi">
+        <div class="xic"><svg viewBox="0 0 24 24" fill="none" stroke="#5a6960" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px"><path d="M3.5 6.5 L9.5 4 L14.5 6.5 L20.5 4 V17.5 L14.5 20 L9.5 17.5 L3.5 20 Z"/><path d="M9.5 4 V17.5"/><path d="M14.5 6.5 V20"/></svg></div>
+        <div><div class="xn">네이버 지도 SDK</div>
+          <div class="xd">지도 렌더링 — <b>앱에서 직접</b> 호출 (백엔드 경유 없음)</div></div>
+      </div>
+
+      <div class="note">※ 서울 열린데이터 인증키는 <b>서버에만</b> 두고, 앱은 이 서비스의 백엔드만 호출합니다.</div>
+    </div>
+  </aside>
+</div>
+
+<!-- 수집 흐름 -->
+<div class="flow">
+  <div class="flow-h">
+    <span class="ft">수집 스케줄</span>
+    <span class="fs">항목마다 바뀌는 속도가 달라서 주기를 따로 둡니다 — 자주 변하는 것만 자주 받습니다</span>
+  </div>
+  <div class="steps">
+    <div class="st"><span class="cyc">30초</span><div class="sh">실시간 거치 대수</div>
+      <div class="sd">대여소별 남은 자전거 수<br>가장 빨리 변해 짧은 주기로 갱신</div></div>
+    <div class="st"><span class="cyc">매시 5분</span><div class="sh">대여소 마스터</div>
+      <div class="sd">대여소 목록·좌표·거치대 수<br>신설/폐지 반영</div></div>
+    <div class="st"><span class="cyc">매시 12분</span><div class="sh">시간별 스냅샷</div>
+      <div class="sd">직전 시각 현황을 기록해<br>48시간 추이 그래프로 사용</div></div>
+    <div class="st"><span class="cyc">매일 06:20</span><div class="sh">전일 이용통계</div>
+      <div class="sd">대여 건수 집계로<br>인기 대여소 순위 산정</div></div>
+  </div>
+</div>
+
+</body>
+</html>

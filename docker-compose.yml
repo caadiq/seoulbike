@@ -1,0 +1,22 @@
+services:
+  seoulbike-backend:
+    build: ./backend
+    container_name: seoulbike-backend
+    # lotte/otto와 동일: .env를 읽기전용 마운트하고 dotenv가 직접 읽어 값의 특수문자를 보존
+    volumes:
+      - ./backend/.env:/app/.env:ro
+    networks: [app]
+    restart: unless-stopped
+    healthcheck:
+      # 첫 수집(마스터+실시간) 완료 전에는 /api/health가 503 → unhealthy
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    labels:
+      - "com.centurylinklabs.watchtower.enable=false"
+
+networks:
+  app:
+    external: true

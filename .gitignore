@@ -1,0 +1,12 @@
+# secrets
+.env
+app/lib/core/secrets.dart
+**/.env
+**/key.properties
+
+# node
+node_modules/
+
+# flutter/android (앱 생성 시 flutter가 만드는 .gitignore가 우선)
+*.jks
+*.keystore

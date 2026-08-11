@@ -1,0 +1,15 @@
+{
+  "name": "seoulbike-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "따릉이 대여소 현황 API — 무상태(메모리) 서버",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^5.1.0",
+    "node-cron": "^3.0.3"
+  }
+}
