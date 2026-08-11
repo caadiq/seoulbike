@@ -21,7 +21,7 @@
 - ❤️ **즐겨찾기** - 로컬 저장, 하단 버튼으로 현황 일괄 확인
 - 📈 **시간대별 재고** - 최근 24시간 스파크라인 (서버가 48시간 스냅샷 축적)
 - 🌙 **다크모드** - 시스템 연동, 네이버 지도 다크 스타일 포함
-- 📲 **OTA 자가 업데이트** - [Otto](https://github.com/caadiq/Otto) 연동 인앱 업데이트
+- 📲 **OTA 자가 업데이트** - 자체 배포 서버(Otto) 연동. 앱 실행 시 새 버전을 받아 스스로 설치
 
 ---
 
@@ -183,12 +183,6 @@ cp app/lib/core/secrets.example.dart app/lib/core/secrets.dart
 
 ---
 
-## 🌐 접속
-
-- **API**: https://seoulbike.caadiq.co.kr/api
-
----
-
 ## 📄 라이선스
 
-MIT License
+[MIT License](LICENSE)
