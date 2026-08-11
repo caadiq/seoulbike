@@ -179,8 +179,6 @@ cp app/lib/core/secrets.example.dart app/lib/core/secrets.dart
 | `naverMapClientId` | 네이버 클라우드 플랫폼 지도 Client ID (패키지명 제한 필수) |
 | `ottoAppKey` | Otto OTA 배포 서버 키 (인앱 자가 업데이트용) |
 
-자세한 설계는 [`docs/DESIGN.md`](docs/DESIGN.md)를 참고하세요.
-
 ---
 
 ## 📄 라이선스

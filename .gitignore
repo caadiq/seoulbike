@@ -10,3 +10,6 @@ node_modules/
 # flutter/android (앱 생성 시 flutter가 만드는 .gitignore가 우선)
 *.jks
 *.keystore
+
+# 내부 설계 문서 (공개 저장소에서 제외, 로컬에만 보관)
+/docs/DESIGN.md
