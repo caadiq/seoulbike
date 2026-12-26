@@ -5,7 +5,7 @@ services:
     # lotte/otto와 동일: .env를 읽기전용 마운트하고 dotenv가 직접 읽어 값의 특수문자를 보존
     volumes:
       - ./backend/.env:/app/.env:ro
-    networks: [app]
+    networks: [seoulbike-web]
     restart: unless-stopped
     healthcheck:
       # 첫 수집(마스터+실시간) 완료 전에는 /api/health가 503 → unhealthy
@@ -18,5 +18,5 @@ services:
       - "com.centurylinklabs.watchtower.enable=false"
 
 networks:
-  app:
+  seoulbike-web:
     external: true
